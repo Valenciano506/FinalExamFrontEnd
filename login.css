@@ -1,0 +1,356 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+        :root {
+            --gold: #D4A017;
+            --yellow: #FFC500;
+            --black: #080808;
+            --dark: #111111;
+            --mid: #1a1a1a;
+            --border: rgba(212,160,23,0.25);
+            --text: #e8e0d0;
+            --muted: #888;
+        }
+ 
+        html, body {
+            height: 100%;
+            background: var(--black);
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--text);
+            overflow: hidden;
+        }
+ 
+        /* Diagonal split layout */
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 480px;
+            height: 100vh;
+            position: relative;
+        }
+ 
+        /* Left — visual side */
+        .visual {
+            position: relative;
+            overflow: hidden;
+            background: var(--black);
+        }
+ 
+        .visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(212,160,23,0.08) 0%, transparent 60%),
+                repeating-linear-gradient(
+                    -45deg,
+                    transparent,
+                    transparent 40px,
+                    rgba(212,160,23,0.03) 40px,
+                    rgba(212,160,23,0.03) 41px
+                );
+            z-index: 1;
+        }
+ 
+        /* Big diagonal cut */
+        .visual::after {
+            content: '';
+            position: absolute;
+            top: 0; right: -2px; bottom: 0;
+            width: 120px;
+            background: var(--black);
+            clip-path: polygon(60% 0, 100% 0, 100% 100%, 0% 100%);
+            z-index: 3;
+        }
+ 
+        .visual-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 60px;
+        }
+ 
+        .visual-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(212,160,23,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(255,197,0,0.06) 0%, transparent 50%);
+        }
+ 
+        /* Lamborghini bull silhouette SVG watermark */
+        .bull-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.04;
+            width: 600px;
+            height: 600px;
+        }
+ 
+        .brand-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 11px;
+            letter-spacing: 6px;
+            color: var(--gold);
+            margin-bottom: 16px;
+            opacity: 0.8;
+        }
+ 
+        .visual-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(56px, 7vw, 88px);
+            line-height: 0.9;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+ 
+        .visual-title span {
+            color: var(--yellow);
+        }
+ 
+        .visual-sub {
+            font-size: 15px;
+            font-weight: 300;
+            color: var(--muted);
+            letter-spacing: 1px;
+            max-width: 380px;
+            line-height: 1.6;
+        }
+ 
+        /* Animated gold line */
+        .gold-line {
+            position: absolute;
+            bottom: 0; left: 0;
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+            animation: scanline 3s ease-in-out infinite;
+        }
+ 
+        @keyframes scanline {
+            0% { left: -100%; width: 30%; }
+            100% { left: 120%; width: 30%; }
+        }
+ 
+        /* Stat chips */
+        .stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 48px;
+        }
+ 
+        .stat {
+            border-left: 2px solid var(--gold);
+            padding-left: 12px;
+        }
+ 
+        .stat-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            color: var(--yellow);
+            line-height: 1;
+        }
+ 
+        .stat-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+ 
+        /* Right — form side */
+        .form-side {
+            background: var(--dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 48px;
+            position: relative;
+            z-index: 4;
+            border-left: 1px solid var(--border);
+        }
+ 
+        .form-side::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+        }
+ 
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            letter-spacing: 4px;
+            color: var(--yellow);
+            margin-bottom: 8px;
+        }
+ 
+        .logo-sub {
+            font-size: 11px;
+            letter-spacing: 5px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 48px;
+        }
+ 
+        h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 36px;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+ 
+        .form-desc {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 36px;
+        }
+ 
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+ 
+        .tab {
+            padding: 10px 24px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s;
+        }
+ 
+        .tab.active {
+            color: var(--yellow);
+        }
+ 
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0; right: 0;
+            height: 2px;
+            background: var(--yellow);
+        }
+ 
+        .form-group {
+            margin-bottom: 20px;
+        }
+ 
+        label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+ 
+        input {
+            width: 100%;
+            background: var(--mid);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            padding: 14px 16px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+        }
+ 
+        input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 1px rgba(212,160,23,0.2);
+        }
+ 
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: var(--yellow);
+            color: #000;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 18px;
+            letter-spacing: 4px;
+            border: none;
+            cursor: pointer;
+            margin-top: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.15s, box-shadow 0.15s;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+ 
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+ 
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 32px rgba(255,197,0,0.3); }
+        .btn-primary:hover::before { opacity: 1; }
+        .btn-primary:active { transform: translateY(0); }
+ 
+        .error-msg {
+            background: rgba(220,38,38,0.15);
+            border: 1px solid rgba(220,38,38,0.4);
+            color: #f87171;
+            padding: 12px 16px;
+            font-size: 14px;
+            margin-top: 12px;
+            display: none;
+        }
+ 
+        .success-msg {
+            background: rgba(34,197,94,0.15);
+            border: 1px solid rgba(34,197,94,0.4);
+            color: #4ade80;
+            padding: 12px 16px;
+            font-size: 14px;
+            margin-top: 12px;
+            display: none;
+        }
+ 
+        .form-panel { display: none; }
+        .form-panel.active { display: block; }
+ 
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+ 
+        select {
+            width: 100%;
+            background: var(--mid);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            padding: 14px 16px;
+            outline: none;
+            appearance: none;
+            cursor: pointer;
+        }
+ 
+        /* Corner decorations */
+        .corner-tl, .corner-br {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+        }
+        .corner-tl { top: 16px; left: 16px; border-top: 1px solid var(--gold); border-left: 1px solid var(--gold); }
+        .corner-br { bottom: 16px; right: 16px; border-bottom: 1px solid var(--gold); border-right: 1px solid var(--gold); }
+ 
+        .loading { opacity: 0.6; pointer-events: none; }

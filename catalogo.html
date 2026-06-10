@@ -1,0 +1,103 @@
+
+raw
+Catalogo · HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamborghini — Catálogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="catalogo.css" rel="stylesheet">
+
+</head>
+<body>
+ 
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-logo">LAMBORGHINI</div>
+    <ul class="nav-links">
+        <li><a href="catalogo.html" class="active">Catálogo</a></li>
+    </ul>
+    <div class="nav-right">
+        <span id="adminNavLink" style="display:none">
+            <a href="admin.html" class="admin-link">Panel Admin</a>
+        </span>
+        <div class="user-pill">
+            <span id="userName">—</span>
+            <span class="role-badge" id="userRole">USER</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">SALIR</button>
+    </div>
+</nav>
+ 
+<!-- HERO -->
+<div class="hero">
+    <p class="hero-eyebrow">Concesionario Oficial · Madrid</p>
+    <h1 class="hero-title">CATÁLOGO<br><span>EXCLUSIVO</span></h1>
+    <div class="hero-count">
+        <div class="num" id="heroCount">—</div>
+        <div class="label">Vehículos disponibles</div>
+    </div>
+</div>
+ 
+<!-- FILTERS -->
+<div class="filters-wrap">
+    <div class="filters">
+        <!-- Search -->
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="searchInput" placeholder="Buscar modelo..." oninput="applyFilters()">
+        </div>
+ 
+        <!-- Category -->
+        <select class="filter-select" id="categoryFilter" onchange="applyFilters()">
+            <option value="">Todas las líneas</option>
+            <option value="Huracán">Huracán</option>
+            <option value="Urus">Urus</option>
+            <option value="Revuelto">Revuelto</option>
+            <option value="Temerario">Temerario</option>
+        </select>
+ 
+        <!-- Price range -->
+        <div class="price-inputs">
+            <input type="number" id="minPrice" placeholder="Precio mín €" oninput="applyFilters()">
+            <span class="price-sep">—</span>
+            <input type="number" id="maxPrice" placeholder="Precio máx €" oninput="applyFilters()">
+        </div>
+ 
+        <!-- Stock toggle -->
+        <label class="stock-toggle">
+            <div class="toggle-box" id="stockToggle" onclick="toggleStock()"></div>
+            Solo disponibles
+        </label>
+ 
+        <button class="btn-reset" onclick="resetFilters()">✕ Resetear</button>
+    </div>
+</div>
+ 
+<!-- RESULTS BAR -->
+<div class="results-bar">
+    <span class="results-count">Mostrando <strong id="countDisplay">—</strong> vehículos</span>
+    <div class="sort-controls">
+        <button class="sort-btn active" onclick="setSort('name', 'asc', this)">A–Z</button>
+        <button class="sort-btn" onclick="setSort('name', 'desc', this)">Z–A</button>
+        <button class="sort-btn" onclick="setSort('price', 'asc', this)">Precio ↑</button>
+        <button class="sort-btn" onclick="setSort('price', 'desc', this)">Precio ↓</button>
+        <button class="sort-btn" onclick="setSort('stock', 'desc', this)">Stock ↓</button>
+    </div>
+</div>
+ 
+<!-- GRID -->
+<div class="grid-wrap">
+    <div class="product-grid" id="productGrid">
+        <!-- Loading skeletons -->
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+    </div>
+</div>
+<script src="catalogo.js"></script>
+</body>
+</html>

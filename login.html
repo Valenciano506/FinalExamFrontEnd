@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamborghini — Acceso</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="login.css" rel="stylesheet">
+</head>
+<body>
+ 
+<div class="layout">
+    <!-- LEFT VISUAL SIDE -->
+    <div class="visual">
+        <div class="visual-bg"></div>
+ 
+        <!-- SVG bull watermark -->
+        <svg class="bull-watermark" viewBox="0 0 200 200" fill="currentColor" color="#D4A017">
+            <path d="M100 20 C80 20 60 35 55 55 C45 50 30 55 25 70 C20 85 30 100 45 105 C40 115 38 130 45 145 C52 160 70 165 85 158 C90 168 95 175 100 175 C105 175 110 168 115 158 C130 165 148 160 155 145 C162 130 160 115 155 105 C170 100 180 85 175 70 C170 55 155 50 145 55 C140 35 120 20 100 20Z M100 40 C115 40 128 50 130 65 C118 62 108 63 100 68 C92 63 82 62 70 65 C72 50 85 40 100 40Z"/>
+        </svg>
+ 
+        <div class="visual-content">
+            <p class="brand-tag">Automobili Lamborghini S.p.A.</p>
+            <h1 class="visual-title">BORN<br>TO<br><span>RACE</span></h1>
+            <p class="visual-sub">El acceso exclusivo al catálogo más selecto de superdeportivos del mundo.</p>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-num">60+</div>
+                    <div class="stat-label">Años de historia</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">1015</div>
+                    <div class="stat-label">CV Máximos</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">340</div>
+                    <div class="stat-label">km/h top speed</div>
+                </div>
+            </div>
+        </div>
+ 
+        <div class="gold-line"></div>
+    </div>
+ 
+    <!-- RIGHT FORM SIDE -->
+    <div class="form-side">
+        <div class="corner-tl"></div>
+        <div class="corner-br"></div>
+ 
+        <div class="logo">LAMBORGHINI</div>
+        <div class="logo-sub">Concesionario oficial · Madrid</div>
+ 
+        <h2>ACCESO PRIVADO</h2>
+        <p class="form-desc">Identifíquese para acceder al catálogo exclusivo</p>
+ 
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('login')">INICIAR SESIÓN</button>
+            <button class="tab" onclick="switchTab('register')">REGISTRARSE</button>
+        </div>
+ 
+        <!-- LOGIN PANEL -->
+        <div id="loginPanel" class="form-panel active">
+            <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" id="loginEmail" placeholder="usuario@email.com" autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label>Contraseña</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+            </div>
+            <button class="btn-primary" onclick="handleLogin()">ACCEDER</button>
+            <div class="error-msg" id="loginError"></div>
+        </div>
+ 
+        <!-- REGISTER PANEL -->
+        <div id="registerPanel" class="form-panel">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="regName" placeholder="Juan García">
+                </div>
+                <div class="form-group">
+                    <label>Edad</label>
+                    <input type="number" id="regAge" placeholder="35" min="18">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" id="regEmail" placeholder="usuario@email.com">
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres">
+                </div>
+                <div class="form-group">
+                    <label>Tipo de carnet</label>
+                    <select id="regLicense">
+                        <option value="B">Carnet B</option>
+                        <option value="B+E">Carnet B+E</option>
+                        <option value="A">Carnet A</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="handleRegister()">CREAR CUENTA</button>
+            <div class="error-msg" id="registerError"></div>
+            <div class="success-msg" id="registerSuccess"></div>
+        </div>
+    </div>
+</div>
+<script src="login.js"></script>
+</body>
+</html>

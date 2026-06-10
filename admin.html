@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamborghini — Panel Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="admin.css" rel="stylesheet">
+
+</head>
+<body>
+ 
+<!-- NAVBAR -->
+<nav>
+    <div class="nav-left">
+        <div class="nav-logo">LAMBORGHINI</div>
+        <span class="admin-badge">Panel Admin</span>
+    </div>
+    <div class="nav-right">
+        <a href="catalogo.html" class="btn-nav">Ver Catálogo</a>
+        <button class="btn-logout" onclick="logout()">SALIR</button>
+    </div>
+</nav>
+ 
+<div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <p class="sidebar-section">Dashboard</p>
+        <div class="sidebar-item active" onclick="showPanel('dashboard', this)">
+            <span class="icon">◈</span> Resumen
+        </div>
+ 
+        <p class="sidebar-section">Gestión</p>
+        <div class="sidebar-item" onclick="showPanel('products', this)">
+            <span class="icon">🏎</span> Vehículos
+        </div>
+        <div class="sidebar-item" onclick="showPanel('users', this)">
+            <span class="icon">👤</span> Usuarios
+        </div>
+    </aside>
+ 
+    <!-- MAIN -->
+    <main class="main">
+ 
+        <!-- ── DASHBOARD ── -->
+        <div id="panel-dashboard" class="panel active">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">BIENVENIDO, <span id="adminName">ADMIN</span></div>
+                    <div class="page-subtitle">Panel de control del concesionario</div>
+                </div>
+            </div>
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="s-val" id="statProducts">—</div>
+                    <div class="s-label">Vehículos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="s-val" id="statUsers">—</div>
+                    <div class="s-label">Usuarios</div>
+                </div>
+                <div class="stat-card">
+                    <div class="s-val" id="statStock">—</div>
+                    <div class="s-label">En Stock</div>
+                </div>
+                <div class="stat-card">
+                    <div class="s-val" id="statAdmins">—</div>
+                    <div class="s-label">Admins</div>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- ── PRODUCTS ── -->
+        <div id="panel-products" class="panel">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">VEHÍCULOS</div>
+                    <div class="page-subtitle">Gestión del catálogo de coches</div>
+                </div>
+                <button class="btn-primary" onclick="openProductModal()">+ AÑADIR VEHÍCULO</button>
+            </div>
+            <div class="toolbar">
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="productSearch" placeholder="Buscar vehículo..." oninput="filterProductTable()">
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Modelo</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>CV</th>
+                            <th>Año</th>
+                            <th>Color</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTableBody">
+                        <tr class="empty-row"><td colspan="9">Cargando vehículos...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+ 
+        <!-- ── USERS ── -->
+        <div id="panel-users" class="panel">
+            <div class="page-header">
+                <div>
+                    <div class="page-title">USUARIOS</div>
+                    <div class="page-subtitle">Gestión de clientes y administradores</div>
+                </div>
+                <button class="btn-primary" onclick="openUserModal()">+ AÑADIR USUARIO</button>
+            </div>
+            <div class="toolbar">
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="userSearch" placeholder="Buscar usuario..." oninput="filterUserTable()">
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Rol</th>
+                            <th>Edad</th>
+                            <th>Carnet</th>
+                            <th>Teléfono</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <tr class="empty-row"><td colspan="8">Cargando usuarios...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+ 
+    </main>
+</div>
+ 
+<!-- ── PRODUCT MODAL ── -->
+<div class="modal-overlay" id="productModal">
+    <div class="modal">
+        <div class="modal-header">
+            <span class="modal-title" id="productModalTitle">AÑADIR VEHÍCULO</span>
+            <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="productId">
+            <div class="form-group">
+                <label>Modelo</label>
+                <input type="text" id="productName" placeholder="Ej: Huracán EVO">
+            </div>
+            <div class="form-group">
+                <label>Descripción</label>
+                <textarea id="productDesc" placeholder="Descripción del vehículo..."></textarea>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Precio (€)</label>
+                    <input type="number" id="productPrice" placeholder="215000" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Stock (unidades)</label>
+                    <input type="number" id="productStock" placeholder="3" min="0">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Categoría / Línea</label>
+                    <select id="productCategory">
+                        <option value="Huracán">Huracán</option>
+                        <option value="Urus">Murciélago</option>
+                        <option value="Revuelto">Revuelto</option>
+                        <option value="Temerario">Aventador</option>
+                        <option value="Clásico">Countach</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Año</label>
+                    <input type="number" id="productYear" placeholder="2024" min="1963" max="2030">
+                </div>
+            </div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>Caballos (CV)</label>
+                    <input type="number" id="productHP" placeholder="640">
+                </div>
+                <div class="form-group">
+                    <label>Transmisión</label>
+                    <select id="productTransmission">
+                        <option value="Automático">Automático</option>
+                        <option value="Manual">Manual</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Color</label>
+                    <input type="text" id="productColor" placeholder="Amarillo Belenus">
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeModal('productModal')">CANCELAR</button>
+            <button class="btn-primary" onclick="saveProduct()">GUARDAR</button>
+        </div>
+    </div>
+</div>
+ 
+<!-- ── USER MODAL ── -->
+<div class="modal-overlay" id="userModal">
+    <div class="modal">
+        <div class="modal-header">
+            <span class="modal-title" id="userModalTitle">AÑADIR USUARIO</span>
+            <button class="modal-close" onclick="closeModal('userModal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="userId">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Nombre</label>
+                    <input type="text" id="userName" placeholder="Juan García">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="userEmail" placeholder="juan@email.com">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Contraseña <span id="passHint" style="color:var(--muted);font-size:9px;letter-spacing:1px">(dejar vacío = no cambiar)</span></label>
+                    <input type="password" id="userPassword" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label>Rol</label>
+                    <select id="userRole">
+                        <option value="USER">USER</option>
+                        <option value="ADMIN">ADMIN</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label>Edad</label>
+                    <input type="number" id="userAge" placeholder="35" min="18">
+                </div>
+                <div class="form-group">
+                    <label>Tipo carnet</label>
+                    <select id="userLicense">
+                        <option value="B">B</option>
+                        <option value="B+E">B+E</option>
+                        <option value="A">A</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="number" id="userTlf" placeholder="600000000">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Presupuesto (€)</label>
+                    <input type="number" id="userBalance" placeholder="300000">
+                </div>
+                <div class="form-group">
+                    <label>DNI</label>
+                    <input type="number" id="userDni" placeholder="12345678">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Dirección</label>
+                <input type="text" id="userAddress" placeholder="Calle Mayor 1, Madrid">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeModal('userModal')">CANCELAR</button>
+            <button class="btn-primary" onclick="saveUser()">GUARDAR</button>
+        </div>
+    </div>
+</div>
+ 
+<!-- ── CONFIRM DELETE ── -->
+<div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+        <h3>CONFIRMAR ELIMINACIÓN</h3>
+        <p id="confirmMsg">¿Estás seguro? Esta acción no se puede deshacer.</p>
+        <div class="confirm-btns">
+            <button class="btn-cancel" onclick="closeConfirm()">CANCELAR</button>
+            <button class="btn-confirm-delete" onclick="confirmDeleteAction()">ELIMINAR</button>
+        </div>
+    </div>
+</div>
+ 
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+<script src="admin.js"></script>
+</body>
+</html>
