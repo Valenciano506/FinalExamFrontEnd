@@ -403,7 +403,7 @@
             justify-content: center;
             background: linear-gradient(135deg, #111 0%, #0a0a0a 100%);
             position: relative;
-            overflow: hidden;
+         overflow: hidden;
         }
  
         .card-visual::after {
@@ -423,9 +423,9 @@
             filter: drop-shadow(0 4px 24px rgba(212,160,23,0.15));
         }
  
-        .car-card:hover .car-svg {
+       .car-card:hover .card-visual img {
             opacity: 1;
-            transform: scale(1.04);
+            transform: scale(1.06);
         }
  
         .card-body {

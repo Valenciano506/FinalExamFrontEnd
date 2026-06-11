@@ -12,6 +12,17 @@ const API = 'http://localhost:8081';
         'azul': '#1a6fb5', 'blu': '#1a6fb5', 'astraeus': '#1a6fb5', 'blu astraeus': '#1a6fb5',
         'verde': '#2d7a4f', 'verde mantis': '#2d7a4f',
     };
+
+    function getCategoryImage(category) {
+    const images = {
+        'Huracán':  'https://images.wallpaperscraft.com/image/single/lamborghini_huracan_lamborghini_car_1017392_3840x2160.jpg',
+        'Urus':     'https://simonfurlonger.co.uk/wp-content/uploads/2025/03/DP9_6502.jpg',
+        'Revuelto': 'https://i.redd.it/lamborghini-revuelto-4480-2520-v0-t537blx75kwa1.jpg?width=4480&format=pjpg&auto=webp&s=4b77366fd7a5c187af7275741cd8c1cc5f02da1b',
+        'Temerario':'https://w0.peakpx.com/wallpaper/226/771/HD-wallpaper-lamborghini-aventador-2013-03-car-10-white.jpg',
+        'Clasico':  'https://wallpaper.forfun.com/fetch/53/5376521a2e03d401befb219dbc77f93b.jpeg'
+    };
+    return images[category] || 'https://wallpaper.forfun.com/fetch/53/5376521a2e03d401befb219dbc77f93b.jpeg';
+    }
  
     function getColor(colorStr) {
         if (!colorStr) return '#888';
@@ -21,31 +32,7 @@ const API = 'http://localhost:8081';
  
     // Lamborghini car SVG silhouette (generic supercar shape)
     function carSVG(color) {
-        return `<svg class="car-svg" viewBox="0 0 400 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Body -->
-            <path d="M30 95 L60 95 Q65 70 100 58 L170 50 Q200 40 240 42 L310 46 Q350 50 370 70 L380 95 Z"
-                  fill="${color}" fill-opacity="0.9" stroke="${color}" stroke-width="1"/>
-            <!-- Roof -->
-            <path d="M110 58 Q130 30 180 22 L260 20 Q300 22 310 46 L240 42 Q200 40 170 50 Z"
-                  fill="${color}" fill-opacity="0.7"/>
-            <!-- Windows -->
-            <path d="M118 55 Q135 32 178 25 L240 24 Q270 26 285 42 L240 42 Q200 40 170 50 Z"
-                  fill="rgba(100,200,255,0.12)" stroke="rgba(100,200,255,0.3)" stroke-width="1"/>
-            <!-- Front wheel -->
-            <circle cx="100" cy="97" r="22" fill="#111" stroke="${color}" stroke-width="2"/>
-            <circle cx="100" cy="97" r="10" fill="${color}" fill-opacity="0.4"/>
-            <circle cx="100" cy="97" r="4" fill="${color}"/>
-            <!-- Rear wheel -->
-            <circle cx="310" cy="97" r="22" fill="#111" stroke="${color}" stroke-width="2"/>
-            <circle cx="310" cy="97" r="10" fill="${color}" fill-opacity="0.4"/>
-            <circle cx="310" cy="97" r="4" fill="${color}"/>
-            <!-- Ground line -->
-            <line x1="20" y1="119" x2="390" y2="119" stroke="${color}" stroke-width="0.5" stroke-opacity="0.3"/>
-            <!-- Headlight -->
-            <path d="M370 72 L382 76 L380 82 L368 80 Z" fill="rgba(255,240,150,0.8)"/>
-            <!-- Taillight -->
-            <rect x="30" y="74" width="8" height="14" fill="rgba(255,60,60,0.7)" rx="1"/>
-        </svg>`;
+        return ``;
     }
  
     function stockChip(stock) {
@@ -80,6 +67,10 @@ const API = 'http://localhost:8081';
                 <div class="color-dot" style="background:${color}"></div>
                 <span class="card-category">${p.category || '—'}</span>
                 <div class="card-visual">
+                    <img src="${getCategoryImage(p.category)}"
+                        alt="${p.category}"
+                        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;transition:opacity 0.3s,transform 0.3s;z-index:1;"
+                        onerror="this.style.display='none'">
                     ${carSVG(color)}
                 </div>
                 <div class="card-body">
